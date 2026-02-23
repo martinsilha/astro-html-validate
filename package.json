@@ -1,0 +1,73 @@
+{
+    "name": "astro-html-validate",
+    "version": "0.1.0",
+    "description": "Astro integration that validates generated HTML with html-validate.",
+    "type": "module",
+    "packageManager": "pnpm@10.29.3",
+    "license": "MIT",
+    "sideEffects": false,
+    "keywords": [
+        "astro",
+        "withastro",
+        "astro-integration",
+        "tooling",
+        "html-validate",
+        "html",
+        "validation",
+        "linting",
+        "astro-build",
+        "accessibility",
+        "a11y"
+    ],
+    "main": "./dist/index.js",
+    "module": "./dist/index.js",
+    "types": "./dist/index.d.ts",
+    "exports": {
+        ".": {
+            "types": "./dist/index.d.ts",
+            "import": "./dist/index.js"
+        }
+    },
+    "files": [
+        "dist",
+        "README.md",
+        "LICENSE"
+    ],
+    "engines": {
+        "node": ">=18.17.0"
+    },
+    "scripts": {
+        "build": "tsc -p tsconfig.json",
+        "check:release": "pnpm run lint && pnpm run build && pnpm pack --dry-run && pnpm dlx publint",
+        "clean": "rimraf dist",
+        "lint": "tsc --noEmit",
+        "prepublishOnly": "pnpm run clean && pnpm run build",
+        "test": "pnpm run lint"
+    },
+    "peerDependencies": {
+        "astro": "^4.0.0 || ^5.0.0",
+        "html-validate": "^10.0.0"
+    },
+    "dependencies": {
+        "fast-glob": "^3.3.3"
+    },
+    "devDependencies": {
+        "@types/node": "^22.13.10",
+        "astro": "^5.17.3",
+        "html-validate": "^10.8.0",
+        "rimraf": "^6.0.1",
+        "typescript": "^5.9.3"
+    },
+    "repository": {
+        "type": "git",
+        "url": "git+https://github.com/martinsilha/astro-html-validate.git"
+    },
+    "bugs": {
+        "url": "https://github.com/martinsilha/astro-html-validate/issues"
+    },
+    "homepage": "https://github.com/martinsilha/astro-html-validate#readme",
+    "publishConfig": {
+        "access": "public",
+        "provenance": true
+    }
+}
