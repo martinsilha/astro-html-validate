@@ -10,6 +10,51 @@ permissions:
   contents: read
 
 jobs:
+  commitlint:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: 10.29.3
+          run_install: false
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v6
+        with:
+          node-version: 22
+          cache: pnpm
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Lint commit messages (pull request)
+        if: github.event_name == 'pull_request'
+        run: pnpm exec commitlint --from "${{ github.event.pull_request.base.sha }}" --to "${{ github.event.pull_request.head.sha }}" --verbose
+
+      - name: Lint commit messages (push)
+        if: github.event_name == 'push'
+        run: |
+          PREV_SHA="${{ github.event.before }}"
+          ZERO_SHA="0000000000000000000000000000000000000000"
+
+          if [ "$PREV_SHA" = "$ZERO_SHA" ]; then
+            if git rev-parse HEAD~1 >/dev/null 2>&1; then
+              PREV_SHA="$(git rev-parse HEAD~1)"
+            else
+              echo "Skipping commitlint: initial push only contains one commit."
+              exit 0
+            fi
+          fi
+
+          pnpm exec commitlint --from "$PREV_SHA" --to "${{ github.sha }}" --verbose
+
   ci:
     runs-on: ubuntu-24.04
     timeout-minutes: 10
