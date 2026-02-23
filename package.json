@@ -1,6 +1,6 @@
 {
   "name": "astro-html-validate",
-  "version": "0.1.0",
+  "version": "1.0.0",
   "description": "Astro integration that validates generated HTML with html-validate.",
   "type": "module",
   "packageManager": "pnpm@10.29.3",
