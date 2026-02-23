@@ -96,11 +96,6 @@ pnpm run check:release
 pnpm run release:dry-run
 ```
 
-GitHub Actions release workflow requirements:
-
-- `NPM_TOKEN` secret configured
-- OIDC enabled (`id-token: write`) for npm provenance
-
 ## License
 
 MIT
